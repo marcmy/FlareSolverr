@@ -344,9 +344,22 @@ jobs:
           git push origin "$AUDITED_SHA:refs/heads/$REVIEW_BRANCH"
           gh pr create --repo "$GITHUB_REPOSITORY" --base "$FORK_BRANCH" --head "$REVIEW_BRANCH" \
             --title "Sync upstream master" \
-            --body "Audited upstream merge candidate. Wait for applicable CI, then use Create a merge commit (not squash or rebase) to retain upstream ancestry."
+            --body "Audited upstream merge candidate. GitHub auto-merge waits for mandatory CI, using a merge commit to preserve upstream ancestry."
           published="$(gh pr view "$REVIEW_BRANCH" --repo "$GITHUB_REPOSITORY" --json headRefOid --jq .headRefOid)"
           [[ "$published" == "$AUDITED_SHA" ]]
+
+          # Do not arm auto-merge if the required protection has changed.
+          encoded_branch="$(jq -rn --arg branch "$FORK_BRANCH" '$branch|@uri')"
+          expected='["Audit GitHub Actions","Windows x64","Linux x64","Local API smoke (ubuntu-24.04)","Local API smoke (windows-latest)","Analyze (actions)","Analyze (python)","Trivy security scan","Python dependency audit"]'
+          gh api "repos/$GITHUB_REPOSITORY/rules/branches/$encoded_branch" | jq -e --argjson expected "$expected" '
+            any(.[]; .type == "required_status_checks" and
+              .parameters.strict_required_status_checks_policy == true and
+              ((.parameters.required_status_checks | map(select(.integration_id == 15368) | .context)) as $actual |
+                all($expected[]; . as $name | $actual | index($name) != null)))' >/dev/null || {
+            echo "::error::Mandatory CI protection is incomplete; sync PR left open."
+            exit 1
+          }
+          gh pr merge "$REVIEW_BRANCH" --repo "$GITHUB_REPOSITORY" --auto --merge --match-head-commit "$AUDITED_SHA"
 
       - name: Open conflict pull request
         if: steps.sync.outputs.conflict == 'true'
