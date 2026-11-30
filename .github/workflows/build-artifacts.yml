@@ -15,14 +15,6 @@ on:
   pull_request:
     branches:
       - master
-    paths:
-      - "src/**"
-      - "resources/**"
-      - "requirements.txt"
-      - "build-requirements.txt"
-      - "package.json"
-      - ".github/workflows/build-artifacts.yml"
-      - ".github/fork/**"
   workflow_dispatch:
     inputs:
       source_ref:
