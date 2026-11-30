@@ -13,12 +13,6 @@ on:
   pull_request:
     branches:
       - master
-    paths:
-      - "src/**"
-      - "tests/**"
-      - "requirements.txt"
-      - "test-requirements.txt"
-      - ".github/workflows/tests.yml"
   schedule:
     # Weekly real-browser integration check; kept off PRs because external
     # Cloudflare behavior is inherently network-dependent.
