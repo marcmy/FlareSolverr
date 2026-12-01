@@ -282,7 +282,8 @@ def get_chrome_exe_path() -> str:
         if not os.access(chrome_path, os.X_OK):
             raise Exception(f'Chrome binary "{chrome_path}" is not executable. '
                             f'Please, extract the archive with "tar xzf <file.tar.gz>".')
-        CHROME_EXE_PATH = chrome_path
+        launcher = os.path.join(os.path.dirname(chrome_path), 'chrome-launcher')
+        CHROME_EXE_PATH = launcher if os.path.isfile(launcher) else chrome_path
         return CHROME_EXE_PATH
     # windows pyinstaller bundle
     chrome_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'chrome', "chrome.exe")

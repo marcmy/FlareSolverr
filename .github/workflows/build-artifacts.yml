@@ -226,7 +226,9 @@ jobs:
         run: |
           set -euo pipefail
           log_file="$RUNNER_TEMP/flaresolverr-smoke.log"
-          PORT=8199 HEADLESS=true LOG_LEVEL=info ./upload/flaresolverr/flaresolverr >"$log_file" 2>&1 &
+          chrome_log="$RUNNER_TEMP/flaresolverr-chromium.log"
+          CHROME_LOG_FILE="$chrome_log" PORT=8199 HEADLESS=true LOG_LEVEL=info \
+            ./upload/flaresolverr/flaresolverr >"$log_file" 2>&1 &
           pid=$!
 
           cleanup() {
@@ -253,6 +255,7 @@ jobs:
 
           if [[ "$healthy" != "true" ]]; then
             cat "$log_file"
+            if [[ -f "$chrome_log" ]]; then tail -n 100 "$chrome_log"; fi
             echo "Packaged Linux executable did not pass the /health smoke test" >&2
             exit 1
           fi
