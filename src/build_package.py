@@ -65,6 +65,10 @@ def download_chromium():
             exec_path = os.path.join(chrome_path, exec_file)
             os.chmod(exec_path, 0o755)
 
+        launcher = os.path.join(chrome_path, 'chrome-launcher')
+        shutil.copyfile(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'chrome-launcher.sh'), launcher)
+        os.chmod(launcher, 0o755)
+
 
 def run_pyinstaller():
     sep = ';' if os.name == 'nt' else ':'
