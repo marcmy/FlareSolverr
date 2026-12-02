@@ -7,7 +7,7 @@ prometheus-client==0.26.0
 requests==2.34.2
 certifi==2026.11.20
 websockets==17.4
-packaging==26.3
+packaging==26.4
 # Only required for Linux and macOS
 xvfbwrapper==0.2.38; platform_system != "Windows"
 # Only required for Windows
