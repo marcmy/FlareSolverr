@@ -1,4 +1,4 @@
-bottle==0.13.4
+bottle==0.13.5
 waitress==3.0.2
 selenium==4.54.0
 func-timeout==4.3.5
