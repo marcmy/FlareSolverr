@@ -19,6 +19,10 @@ on:
     - cron: "31 8 * * 0"
   workflow_dispatch:
     inputs:
+      post_sync:
+        description: Run the ordinary push-equivalent local tests after upstream sync
+        type: boolean
+        default: false
       docker_smoke:
         description: Build and smoke-test only the native Docker image
         type: boolean
@@ -72,7 +76,7 @@ jobs:
 
   external-browser:
     name: External browser integration
-    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.docker_smoke)
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.docker_smoke && !inputs.post_sync)
     runs-on: ubuntu-24.04
     timeout-minutes: 20
 
