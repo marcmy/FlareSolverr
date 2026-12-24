@@ -9,6 +9,6 @@ certifi==2026.11.20
 websockets==17.4
 packaging==26.4
 # Only required for Linux and macOS
-xvfbwrapper==0.2.38; platform_system != "Windows"
+xvfbwrapper==0.2.39; platform_system != "Windows"
 # Only required for Windows
 pefile==2024.8.26; platform_system == "Windows"
